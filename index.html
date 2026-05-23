@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>JavaScript ES6 Features - Myanmar</title>
+    
+    <!-- Reveal.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css">
+    
+    <!-- Custom Theme (Dark Modern) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/blood.css" id="theme">
+    
+    <!-- Syntax Highlighting (Monokai) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/monokai.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts (Padauk for Myanmar Text, Fira Code for Code) -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #f7df1e; /* JS Yellow */
+            --bg-gradient: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+        body {
+            background: var(--bg-gradient);
+            font-family: 'Padauk', 'Pyidaungsu', sans-serif !important;
+        }
+        .reveal {
+            font-family: 'Padauk', 'Pyidaungsu', sans-serif;
+            color: #ffffff;
+        }
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+            font-family: 'Padauk', 'Pyidaungsu', sans-serif;
+            text-transform: none;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+        .reveal h1 { font-size: 2.5em; font-weight: 700; }
+        .reveal h2 { font-size: 1.8em; font-weight: 700; }
+        .reveal p, .reveal li {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #e0e0e0;
+        }
+        /* Custom UI for code blocks */
+        .reveal pre {
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+        }
+        .reveal code {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.1em;
+            padding: 20px !important;
+            border-radius: 8px;
+        }
+        .highlight-text {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        .slide-container {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .icon-large {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        ul { list-style-type: square; }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="reveal">
+    <div class="slides">
+
+        <!-- Slide 1: Title -->
+        <section data-transition="zoom">
+            <div class="slide-container">
+                <i class="fab fa-js-square icon-large"></i>
+                <h1>JavaScript ES6</h1>
+                <h3>ခေတ်သစ် Web Development အတွက် မရှိမဖြစ် Features များ</h3>
+                <p>Modern JavaScript Syntax & Modules အပြည့်အစုံ ရှင်းလင်းချက်</p>
+                <br>
+                <small>အဆင့်မြင့် JS ရေးသားနည်းများကို လေ့လာကြပါစို့</small>
+            </div>
+        </section>
+
+        <!-- Slide 2: What is ES6? -->
+        <section data-transition="slide">
+            <h2>ES6 ဆိုတာ ဘာလဲ?</h2>
+            <ul>
+                <li class="fragment">ES6 (ECMAScript 2015) ဟာ JavaScript ရဲ့ အဓိက အပြောင်းအလဲကြီးတစ်ခု ဖြစ်ပါတယ်။</li>
+                <li class="fragment">ECMAScript ဆိုတာ JavaScript ကို တည်ဆောက်ထားတဲ့ Standard သတ်မှတ်ချက် ဖြစ်ပါတယ်။</li>
+                <li class="fragment">၂၀၁၅ ခုနှစ်မှာ ထွက်ရှိခဲ့ပြီး Code တွေကို ပိုမိုရှင်းလင်းလွယ်ကူစွာ ရေးသားနိုင်အောင် ဖန်တီးပေးခဲ့ပါတယ်။</li>
+            </ul>
+        </section>
+
+        <!-- Slide 3: Why ES6? -->
+        <section data-transition="slide">
+            <h2>ဘာကြောင့် ES6 ကို သုံးသင့်တာလဲ?</h2>
+            <ul>
+                <li class="fragment">Code ရေးရတာ <span class="highlight-text">ပိုတိုသွားပြီး ပိုရှင်းသွားလို့</span> ပါ။</li>
+                <li class="fragment">Error အမှားတွေကို လျှော့ချပေးနိုင်ပါတယ်။</li>
+                <li class="fragment">React, Angular, Vue ကဲ့သို့သော Modern Framework များသည် ES6 ကို အဓိက အသုံးပြုကြပါတယ်။</li>
+            </ul>
+        </section>
+
+        <!-- Slide 4: ES6 History -->
+        <section data-transition="convex">
+            <h2>JavaScript သမိုင်းကြောင်း</h2>
+            <div class="grid-2">
+                <div>
+                    <ul>
+                        <li>1995: JS စတင်ပေါ်ထွက်လာခြင်း</li>
+                        <li>1997: ECMAScript Standard (ES1)</li>
+                        <li>2009: ES5 ထွက်ရှိခြင်း (အသုံးအများဆုံး)</li>
+                    </ul>
+                </div>
+                <div>
+                    <ul>
+                        <li class="highlight-text">2015: ES6 ထွက်ရှိခြင်း (တော်လှန်ရေး)</li>
+                        <li>2016-Present: ES7, ES8 အစရှိသဖြင့် နှစ်စဉ် Update များ ထွက်ရှိနေပါတယ်။</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Browser Support -->
+        <section data-transition="fade">
+            <h2>Browser Support <i class="fab fa-chrome"></i></h2>
+            <p>လက်ရှိအချိန်မှာ ခေတ်ပေါ် Browser အားလုံးနီးပါးက ES6 ကို အပြည့်အဝ Support လုပ်ပေးနေပါပြီ။</p>
+            <ul>
+                <li>Chrome, Firefox, Safari, Edge တို့မှာ တိုက်ရိုက် အသုံးပြုနိုင်ပါသည်။</li>
+                <li>အကယ်၍ Browser အဟောင်းများအတွက်ဆိုလျှင် <span class="highlight-text">Babel</span> ကဲ့သို့သော Compiler များကို သုံးပြီး ES5 သို့ ပြောင်းလဲ (Transpile) နိုင်ပါတယ်။</li>
+            </ul>
+        </section>
+
+        <!-- Slide 6: Variables Intro -->
+        <section>
+            <h2>1. Variables (ကိန်းရှင်များ)</h2>
+            <p>ES6 မတိုင်ခင်က <code>var</code> တစ်ခုတည်းကိုသာ သုံးခဲ့ကြပါတယ်။ ES6 မှာတော့ အသစ်အနေနဲ့ ၂ ခု ထပ်တိုးလာပါတယ်။</p>
+            <ul>
+                <li class="fragment"><code>var</code> - Function-scoped (ဟောင်း)</li>
+                <li class="fragment"><code>let</code> - Block-scoped (အသစ်)</li>
+                <li class="fragment"><code>const</code> - Block-scoped Constant (အသစ်)</li>
+            </ul>
+        </section>
+
+        <!-- Slide 7: Problems with Var -->
+        <section>
+            <h2><code>var</code> ရဲ့ ပြဿနာများ</h2>
+            <p><code>var</code> သည် Block <code>{}</code> အပြင်ဘက်ကိုပါ ရောက်သွားနိုင်တဲ့အတွက် မှားယွင်းမှုတွေ ဖြစ်စေနိုင်ပါတယ်။</p>
+            <pre><code class="language-javascript" data-trim>
+if (true) {
+    var name = "Mg Mg";
+}
+console.log(name); // "Mg Mg" လို့ ထွက်နေမည် (ပြဿနာ)
+            </code></pre>
+        </section>
+
+        <!-- Slide 8: let Keyword -->
+        <section>
+            <h2><code>let</code> Keyword (Block Scope)</h2>
+            <p><code>let</code> ကို အသုံးပြုပါက သတ်မှတ်ထားသော <code>{}</code> (Block) အတွင်းမှာသာ အသက်ဝင်ပါတယ်။</p>
+            <pre><code class="language-javascript" data-trim>
+if (true) {
+    let age = 20;
+    console.log(age); // 20
+}
+// console.log(age); // Error: age is not defined
+            </code></pre>
+        </section>
+
+        <!-- Slide 9: Reassigning let -->
+        <section>
+            <h2><code>let</code> ကို တန်ဖိုး ပြန်ပြောင်းခြင်း</h2>
+            <p><code>let</code> ဖြင့် ကြေညာထားသော Variable သည် တန်ဖိုးကို (Re-assign) ပြန်လည်ပြောင်းလဲနိုင်ပါတယ်။</p>
+            <pre><code class="language-javascript" data-trim>
+let score = 50;
+score = 80; // ပြောင်းလဲခွင့် ရှိသည်
+console.log(score); // 80
+            </code></pre>
+        </section>
+
+        <!-- Slide 10: const Keyword -->
+        <section>
+            <h2><code>const</code> Keyword (Constant)</h2>
+            <p><code>const</code> သည် ကိန်းသေဖြစ်ပါသည်။ တစ်ခါ ကြေညာပြီးပါက တန်ဖိုးကို နောက်တစ်ကြိမ် ပြန်လည်ပြောင်းလဲခွင့် မရှိပါ။</p>
+            <pre><code class="language-javascript" data-trim>
+const PI = 3.14;
+// PI = 3.14159; // TypeError: Assignment to constant variable.
+console.log(PI);
+            </code></pre>
+        </section>
+
+        <!-- Slide 11: const with Arrays/Objects -->
+        <section>
+            <h2><code>const</code> နှင့် Arrays/Objects</h2>
+            <p><code>const</code> ကို သုံးသော်လည်း Array သို့မဟုတ် Object အတွင်းရှိ Data များကိုမူ ပြင်ဆင်နိုင်ပါသည်။ (Re-assign လုပ်တာမျိုးပဲ ခွင့်မပြုတာပါ)</p>
+            <pre><code class="language-javascript" data-trim>
+const user = { name: "Aung Aung" };
+user.name = "Kyaw Kyaw"; // ခွင့်ပြုသည် (Property ပြင်ခြင်း)
+console.log(user.name); // Kyaw Kyaw
+
+// user = { name: "Su Su" }; // Error! (အသစ်ပြန်ထည့်ခြင်း)
+            </code></pre>
+        </section>
+
+        <!-- Slide 12: Arrow Functions Intro -->
+        <section data-transition="concave">
+            <h2>2. Arrow Functions <i class="fas fa-location-arrow"></i></h2>
+            <p>Arrow Functions များသည် Function ရေးသားရာတွင် ကုဒ်ကို ပိုမိုတိုတောင်းရှင်းလင်းစေရန် ES6 တွင် မိတ်ဆက်ပေးခဲ့သော Feature ဖြစ်ပါသည်။</p>
+        </section>
+
+        <!-- Slide 13: Arrow Function Syntax -->
+        <section>
+            <h2>Arrow Function ရေးသားနည်း</h2>
+            <p><code>function</code> keyword အစား <code>=></code> (Fat Arrow) ကို အသုံးပြုပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+// ES5 (Regular Function)
+const add = function(a, b) {
+    return a + b;
+};
+
+// ES6 (Arrow Function)
+const addES6 = (a, b) => {
+    return a + b;
+};
+            </code></pre>
+        </section>
+
+        <!-- Slide 14: Implicit Return -->
+        <section>
+            <h2>Implicit Return (တိုက်ရိုက်တန်ဖိုးပြန်ပေးခြင်း)</h2>
+            <p>Function ထဲတွင် စာကြောင်း တစ်ကြောင်းတည်းသာ ပါဝင်ပါက <code>{}</code> နှင့် <code>return</code> keyword ကို ဖြုတ်ရေးနိုင်ပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+// ရှည်လျားသော ရေးနည်း
+const multiply = (x, y) => { return x * y; };
+
+// အလွယ်ရေးနည်း (Implicit Return)
+const multiplyFast = (x, y) => x * y;
+
+console.log(multiplyFast(5, 4)); // 20
+            </code></pre>
+        </section>
+
+        <!-- Slide 15: Single Parameter -->
+        <section>
+            <h2>Parameter တစ်ခုတည်းပါသော အခြေအနေ</h2>
+            <p>Parameter တစ်ခုသာ လက်ခံမည်ဆိုပါက ကွင်း <code>()</code> ကိုပါ ဖြုတ်ရေးလို့ ရပါတယ်။</p>
+            <pre><code class="language-javascript" data-trim>
+// (name) အစား name လို့ပဲ ရေးနိုင်သည်
+const greet = name => `Hello ${name}!`;
+
+console.log(greet("Maung Maung")); // "Hello Maung Maung!"
+            </code></pre>
+        </section>
+
+        <!-- Slide 16: No Parameters -->
+        <section>
+            <h2>Parameter မပါသော အခြေအနေ</h2>
+            <p>မည်သည့် Parameter မှ မပါဝင်ပါက ကွင်းလွတ် <code>()</code> သို့မဟုတ် <code>_</code> ကို အသုံးပြုရပါမည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const sayHi = () => console.log("Hi there!");
+
+sayHi(); // Hi there!
+            </code></pre>
+        </section>
+
+        <!-- Slide 17: Arrow vs Regular (this) -->
+        <section>
+            <h2>Arrow Function ၏ အဓိကအားသာချက်</h2>
+            <p>Regular Function နှင့် Arrow Function ၏ အဓိက ကွာခြားချက်မှာ <code>this</code> keyword အလုပ်လုပ်ပုံ ဖြစ်ပါသည်။ Arrow function တွင် ကိုယ်ပိုင် <code>this</code> မရှိပါ။</p>
+        </section>
+
+        <!-- Slide 18: ES5 this Problem -->
+        <section>
+            <h2>ES5 မှာ ဖြစ်လေ့ရှိတဲ့ <code>this</code> ပြဿနာ</h2>
+            <pre><code class="language-javascript" data-trim>
+const person = {
+    name: "Zaw Zaw",
+    hobbies: ["Football", "Reading"],
+    showHobbies: function() {
+        // ဤနေရာရှိ this သည် person ကို ညွှန်းသည်
+        this.hobbies.forEach(function(hobby) {
+            // ဤနေရာရှိ this သည် Global (Window) ကို ရောက်သွားသည်!
+            console.log(this.name + " likes " + hobby); 
+        });
+    }
+};
+// undefined likes Football လို့ ထွက်နေမည်
+            </code></pre>
+        </section>
+
+        <!-- Slide 19: ES6 Arrow to rescue -->
+        <section>
+            <h2>Arrow Function ဖြင့် ဖြေရှင်းခြင်း</h2>
+            <p>Arrow function သည် သူအပေါ်က Parent ၏ <code>this</code> (Lexical scope) ကိုသာ ဆက်လက်ရယူပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const person = {
+    name: "Zaw Zaw",
+    hobbies: ["Football", "Reading"],
+    showHobbies: function() {
+        this.hobbies.forEach((hobby) => {
+            // ဤ this သည် မှန်ကန်စွာ အလုပ်လုပ်သည်
+            console.log(this.name + " likes " + hobby); 
+        });
+    }
+};
+// "Zaw Zaw likes Football"
+            </code></pre>
+        </section>
+
+        <!-- Slide 20: When NOT to use Arrow -->
+        <section>
+            <h2>ဘယ်အချိန်မှာ Arrow ကို မသုံးသင့်ဘူးလဲ?</h2>
+            <ul>
+                <li>Object ၏ Methods များ တည်ဆောက်ရာတွင် (Method အနေနဲ့ သုံးပါက <code>this</code> အလုပ်မလုပ်ပါ)</li>
+                <li>Event Listeners များတွင် Element ၏ <code>this</code> ကို အသုံးပြုလိုသောအခါ</li>
+            </ul>
+        </section>
+
+        <!-- Slide 21: Template Literals Intro -->
+        <section data-transition="convex">
+            <h2>3. Template Literals</h2>
+            <p>String (စာသား) များကို Variable များနှင့် ပေါင်းစပ်ရာတွင် <code>+</code> သင်္ကေတများ မလိုတော့ဘဲ ပိုမိုလွယ်ကူစွာ ရေးသားနိုင်သော နည်းလမ်းဖြစ်ပါသည်။</p>
+        </section>
+
+        <!-- Slide 22: Backticks syntax -->
+        <section>
+            <h2>Backticks (``) အသုံးပြုခြင်း</h2>
+            <p>Single Quotes <code>''</code> သို့မဟုတ် Double Quotes <code>""</code> အစား Keyboard ရဲ့ ဘယ်ဘက်အပေါ်ထောင့်က Backtick <code>``</code> ကို အသုံးပြုရပါမည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const text = `This is a string using template literal`;
+            </code></pre>
+        </section>
+
+        <!-- Slide 23: String Interpolation -->
+        <section>
+            <h2>String Interpolation (<code>${}</code>)</h2>
+            <p>Variable များကို String ထဲသို့ တိုက်ရိုက်ထည့်သွင်းရန် <code>${}</code> ကို သုံးပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const name = "Aung Aung";
+const age = 25;
+
+// ဟောင်းနွမ်းသောနည်း (ES5)
+console.log("My name is " + name + " and I am " + age);
+
+// ခေတ်သစ်နည်း (ES6)
+console.log(`My name is ${name} and I am ${age}`);
+            </code></pre>
+        </section>
+
+        <!-- Slide 24: Multi-line Strings -->
+        <section>
+            <h2>Multi-line Strings</h2>
+            <p>စာကြောင်း အသစ်ဆင်းရန် <code>\n</code> ကို အသုံးပြုစရာ မလိုတော့ဘဲ Enter ခေါက်ပြီး တိုက်ရိုက် ရေးသားနိုင်ပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const message = `
+    Hello there!
+    This is line 1.
+    This is line 2.
+    So easy!
+`;
+console.log(message);
+            </code></pre>
+        </section>
+
+        <!-- Slide 25: Default Parameters Intro -->
+        <section data-transition="fade">
+            <h2>4. Default Parameters</h2>
+            <p>Function ကို ခေါ်သုံးချိန်တွင် Parameter မထည့်ပေးလိုက်ပါက ကြိုတင်သတ်မှတ်ထားသော တန်ဖိုး (Default Value) ကို ယူသုံးပေးမည့် စနစ်ဖြစ်ပါသည်။</p>
+        </section>
+
+        <!-- Slide 26: ES5 Default values -->
+        <section>
+            <h2>ES5 တွင် Default သတ်မှတ်ခြင်း</h2>
+            <p>အရင်ကဆိုလျှင် if statement သို့မဟုတ် OR <code>||</code> operator ကို အသုံးပြုခဲ့ရပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+function welcome(user) {
+    user = user || "Guest";
+    console.log("Welcome " + user);
+}
+welcome(); // Welcome Guest
+welcome("John"); // Welcome John
+            </code></pre>
+        </section>
+
+        <!-- Slide 27: ES6 Default parameters -->
+        <section>
+            <h2>ES6 Default Parameters ရေးနည်း</h2>
+            <p>Parameter ကြေညာသည့် နေရာတွင် <code>=</code> ဖြင့် တိုက်ရိုက်သတ်မှတ်ပေးနိုင်ပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const welcomeMsg = (user = "Guest", role = "Viewer") => {
+    console.log(`Hi ${user}, your role is ${role}`);
+};
+
+welcomeMsg(); 
+// Hi Guest, your role is Viewer
+
+welcomeMsg("AdminUser", "Admin"); 
+// Hi AdminUser, your role is Admin
+            </code></pre>
+        </section>
+
+        <!-- Slide 28: Destructuring Intro -->
+        <section data-transition="zoom">
+            <h2>5. Destructuring Assignment</h2>
+            <p>Array သို့မဟုတ် Object များအတွင်းရှိ Data များကို Variable များဆီသို့ သီးခြားစီ ခွဲထုတ်ယူ (Unpack) သော နည်းလမ်း ဖြစ်ပါသည်။</p>
+        </section>
+
+        <!-- Slide 29: Array Destructuring -->
+        <section>
+            <h2>Array Destructuring</h2>
+            <p>Array အတွင်းရှိ တန်ဖိုးများကို အစီအစဉ်လိုက် ခွဲထုတ်ယူနိုင်ပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const fruits = ["Apple", "Banana", "Mango"];
+
+// အဟောင်း
+// const a = fruits[0]; const b = fruits[1];
+
+// အသစ် (ES6)
+const [fruit1, fruit2, fruit3] = fruits;
+
+console.log(fruit1); // Apple
+console.log(fruit2); // Banana
+            </code></pre>
+        </section>
+
+        <!-- Slide 30: Skipping values in Array -->
+        <section>
+            <h2>တန်ဖိုးများကို ကျော်ယူခြင်း (Skipping)</h2>
+            <p>မလိုချင်သော တန်ဖိုးများရှိပါက ကော်မာ <code>,</code> ခံပြီး နေရာကျော်ထားနိုင်ပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const colors = ["Red", "Green", "Blue", "Yellow"];
+
+// ဒုတိယတန်ဖိုး Green ကို ကျော်မည်
+const [c1, , c3] = colors;
+
+console.log(c1); // Red
+console.log(c3); // Blue
+            </code></pre>
+        </section>
+
+        <!-- Slide 31: Object Destructuring -->
+        <section>
+            <h2>Object Destructuring</h2>
+            <p>Object ၏ Key (Property အမည်) များကို အသုံးပြု၍ တန်ဖိုးများကို ဆွဲထုတ်နိုင်ပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const person = { 
+    name: "Hla Hla", 
+    age: 28, 
+    city: "Yangon" 
+};
+
+// Object ရဲ့ key နာမည်နဲ့ အတူတူ ပေးရမည်
+const { name, city } = person;
+
+console.log(name); // Hla Hla
+console.log(city); // Yangon
+            </code></pre>
+        </section>
+
+        <!-- Slide 32: Object Renaming -->
+        <section>
+            <h2>Variable အမည် ပြောင်းလဲယူခြင်း</h2>
+            <p>Object ၏ Key အမည်အတိုင်း မယူဘဲ ကိုယ်ပိုင် Variable အမည် ပြောင်းချင်ပါက <code>:</code> ကို သုံးရပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const user = { 
+    id: 101, 
+    username: "coder123" 
+};
+
+// username ကို uName လို့ နာမည်ပြောင်းယူခြင်း
+const { username: uName, id } = user;
+
+console.log(uName); // coder123
+            </code></pre>
+        </section>
+
+        <!-- Slide 33: Nested Destructuring -->
+        <section>
+            <h2>Nested Destructuring (အထပ်ထပ် ဖြည်ချခြင်း)</h2>
+            <p>Object အတွင်း Object များ ထပ်ရှိနေပါကလည်း အလွယ်တကူ ဆွဲထုတ်နိုင်ပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const student = {
+    name: "Zaw Min",
+    scores: {
+        math: 90,
+        english: 85
+    }
+};
+
+const { scores: { math } } = student;
+
+console.log(math); // 90
+            </code></pre>
+        </section>
+
+        <!-- Slide 34: Spread & Rest Intro -->
+        <section data-transition="convex">
+            <h2>6. Spread & Rest Operator (<code>...</code>)</h2>
+            <p>အစက်သုံးစက် <code>...</code> သည် နေရာပေါ်မူတည်၍ အလုပ်လုပ်ပုံ နှစ်မျိုး ရှိပါသည်။</p>
+            <ul>
+                <li><strong>Spread:</strong> ဖြန့်ကြက်ခြင်း (ခွဲထုတ်ခြင်း)</li>
+                <li><strong>Rest:</strong> ကျန်တာတွေစုပေါင်းခြင်း (ပြန်လည်စုစည်းခြင်း)</li>
+            </ul>
+        </section>
+
+        <!-- Slide 35: Spread for Arrays -->
+        <section>
+            <h2>Spread Operator (Array)</h2>
+            <p>Array တစ်ခုကို အခြား Array တစ်ခုထဲသို့ ဖြန့်ထည့်ရန် အသုံးပြုပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const arr1 = [1, 2, 3];
+const arr2 = [4, 5, 6];
+
+// arr1 နဲ့ arr2 ကို ပေါင်းမည်
+const combined = [...arr1, ...arr2];
+
+console.log(combined); // [1, 2, 3, 4, 5, 6]
+
+// Array အသစ် copy ကူးရန်
+const copyArr = [...arr1];
+            </code></pre>
+        </section>
+
+        <!-- Slide 36: Spread for Objects -->
+        <section>
+            <h2>Spread Operator (Object)</h2>
+            <p>Object များကို ပေါင်းစပ်ရာတွင်လည်း အသုံးပြုနိုင်ပါသည်။ (ES2018 တွင် စတင်ထည့်သွင်းသည်)</p>
+            <pre><code class="language-javascript" data-trim>
+const obj1 = { a: 1, b: 2 };
+const obj2 = { c: 3, d: 4 };
+
+const newObj = { ...obj1, ...obj2, e: 5 };
+
+console.log(newObj); 
+// { a: 1, b: 2, c: 3, d: 4, e: 5 }
+            </code></pre>
+        </section>
+
+        <!-- Slide 37: Rest Parameter -->
+        <section>
+            <h2>Rest Parameter (<code>...</code>)</h2>
+            <p>Function တစ်ခုတွင် Parameter အရေအတွက် အတိအကျ မသိသောအခါ ကျန်ရှိနေသော Parameter များကို Array တစ်ခုအနေဖြင့် လက်ခံရန် သုံးပါသည်။</p>
+        </section>
+
+        <!-- Slide 38: Rest Example -->
+        <section>
+            <h2>Rest Parameter ဥပမာ</h2>
+            <pre><code class="language-javascript" data-trim>
+function sum(firstItem, ...numbers) {
+    console.log("First:", firstItem);
+    
+    // ကျန်တာတွေကို numbers ဆိုတဲ့ array အနေနဲ့ ရမည်
+    let total = 0;
+    for (let num of numbers) {
+        total += num;
+    }
+    return total;
+}
+
+console.log(sum(100, 1, 2, 3, 4)); 
+// First: 100, Return: 10
+            </code></pre>
+        </section>
+
+        <!-- Slide 39: Spread vs Rest -->
+        <section>
+            <h2>Spread နဲ့ Rest ခြားနားချက်</h2>
+            <table class="reveal">
+                <tr>
+                    <th>Operator</th>
+                    <th>အလုပ်လုပ်ပုံ</th>
+                    <th>အဓိက သုံးသောနေရာ</th>
+                </tr>
+                <tr>
+                    <td><strong>Spread</strong></td>
+                    <td>ဖြန့်ထုတ်သည် (Unpack)</td>
+                    <td>Array/Object တည်ဆောက်ချိန်၊ Function ခေါ်ချိန်</td>
+                </tr>
+                <tr>
+                    <td><strong>Rest</strong></td>
+                    <td>စုစည်းသည် (Pack)</td>
+                    <td>Function Parameter လက်ခံချိန်၊ Destructuring လုပ်ချိန်</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Slide 40: ES6 Modules Intro -->
+        <section data-transition="slide">
+            <h2>7. ES6 Modules (Import/Export)</h2>
+            <p>Code များကို ဖိုင်တစ်ခုတည်းတွင် အားလုံးစုမရေးဘဲ ဖိုင်အသေးလေးများ (Modules) ခွဲရေးပြီး ချိတ်ဆက်အသုံးပြုသော စနစ်ဖြစ်ပါသည်။</p>
+            <p class="highlight-text">ကြီးမားသော Project များတွင် အလွန်အရေးပါပါသည်။</p>
+        </section>
+
+        <!-- Slide 41: Named Export -->
+        <section>
+            <h2>Named Export</h2>
+            <p>ဖိုင်တစ်ခုတည်းမှ Function/Variable များစွာကို ထုတ်ပေး (Export) လိုသောအခါ အသုံးပြုပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+// math.js ဖိုင်အတွင်း
+export const add = (a, b) => a + b;
+export const sub = (a, b) => a - b;
+export const PI = 3.14;
+
+// သို့မဟုတ် အောက်ခြေတွင် တစ်စုတစ်စည်းတည်း Export လုပ်ခြင်း
+// export { add, sub, PI };
+            </code></pre>
+        </section>
+
+        <!-- Slide 42: Named Import -->
+        <section>
+            <h2>Named Import</h2>
+            <p>Export လုပ်ထားသော နာမည်အတိုင်း <code>{}</code> ဖြင့် ပြန်လည် ဆွဲယူရပါမည်။</p>
+            <pre><code class="language-javascript" data-trim>
+// app.js ဖိုင်အတွင်း
+import { add, PI } from './math.js';
+
+console.log(add(5, 10)); // 15
+console.log(PI); // 3.14
+            </code></pre>
+        </section>
+
+        <!-- Slide 43: Default Export -->
+        <section>
+            <h2>Default Export</h2>
+            <p>ဖိုင်တစ်ခုတွင် အဓိက အရာတစ်ခုကိုသာ (One primary export) ထုတ်ပေးလိုလျှင် <code>export default</code> ကို သုံးပါသည်။ ဖိုင်တစ်ဖိုင်လျှင် တစ်ခုသာ ခွင့်ပြုပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+// user.js ဖိုင်အတွင်း
+const User = class {
+    constructor(name) {
+        this.name = name;
+    }
+};
+
+// Default export
+export default User;
+            </code></pre>
+        </section>
+
+        <!-- Slide 44: Default Import -->
+        <section>
+            <h2>Default Import</h2>
+            <p>Default export ကို ပြန်ယူရာတွင် <code>{}</code> မလိုပါ။ မိမိနှစ်သက်ရာ နာမည်ပေးပြီး ယူသုံးနိုင်ပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+// app.js ဖိုင်အတွင်း
+// {} မပါဘဲ တိုက်ရိုက်ယူသည်
+import User from './user.js';
+// import MyUser from './user.js'; (နာမည်ပြောင်းယူလည်း ရသည်)
+
+const p1 = new User("Mg Mg");
+console.log(p1.name);
+            </code></pre>
+        </section>
+
+        <!-- Slide 45: Classes Intro -->
+        <section data-transition="zoom">
+            <h2>8. Classes (OOP in JS)</h2>
+            <p>JS တွင် အရင်က Prototype ကို သုံး၍ Object များ တည်ဆောက်ခဲ့ရသော်လည်း ES6 တွင် အခြားသော ဘာသာစကားများကဲ့သို့ <code>class</code> keyword ဖြင့် Object-Oriented Programming ပုံစံ ရေးသားနိုင်လာပါသည်။</p>
+        </section>
+
+        <!-- Slide 46: Class Syntax -->
+        <section>
+            <h2>Class တစ်ခု တည်ဆောက်ခြင်း</h2>
+            <p><code>class</code> keyword နှင့် <code>constructor</code> ကို အသုံးပြုပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+class Animal {
+    // ပထမဆုံး အလုပ်လုပ်မည့် Function
+    constructor(name, sound) {
+        this.name = name;
+        this.sound = sound;
+    }
+
+    // Class Method
+    makeSound() {
+        console.log(`${this.name} says ${this.sound}`);
+    }
+}
+
+const dog = new Animal("Dog", "Woof");
+dog.makeSound(); // Dog says Woof
+            </code></pre>
+        </section>
+
+        <!-- Slide 47: Inheritance -->
+        <section>
+            <h2>Inheritance (အမွေဆက်ခံခြင်း)</h2>
+            <p>Class တစ်ခု၏ လုပ်ဆောင်ချက်များကို အခြား Class တစ်ခုမှ ဆက်ခံရန် <code>extends</code> နှင့် <code>super()</code> ကို သုံးပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+class Bird extends Animal {
+    constructor(name, canFly) {
+        // Parent ၏ constructor ကို ပြန်ခေါ်ခြင်း
+        super(name, "Chirp"); 
+        this.canFly = canFly;
+    }
+}
+
+const parrot = new Bird("Parrot", true);
+parrot.makeSound(); // Parrot says Chirp
+            </code></pre>
+        </section>
+
+        <!-- Slide 48: Promises Intro -->
+        <section data-transition="convex">
+            <h2>9. Promises (Asynchronous)</h2>
+            <p>အချိန်ယူရသော လုပ်ငန်းစဉ်များ (ဥပမာ - Server မှ Data တောင်းခံခြင်း) တွင် အရင်က Callback function များသုံးခဲ့ရာမှ ရှုပ်ထွေးမှုများ (Callback Hell) ဖြစ်လာသောကြောင့် ES6 တွင် Promise ကို မိတ်ဆက်ခဲ့ပါသည်။</p>
+        </section>
+
+        <!-- Slide 49: Using Promises -->
+        <section>
+            <h2>Promise အသုံးပြုခြင်း</h2>
+            <p>Promise တွင် <code>resolve</code> (အောင်မြင်) နှင့် <code>reject</code> (ကျရှုံး) ဆိုသည့် အခြေအနေ နှစ်ခု ရှိပါသည်။</p>
+            <pre><code class="language-javascript" data-trim>
+const myPromise = new Promise((resolve, reject) => {
+    let success = true;
+    if(success) {
+        resolve("Data successfully fetched!");
+    } else {
+        reject("Error occurred!");
+    }
+});
+
+myPromise
+    .then(result => console.log(result)) // အောင်မြင်ရင် အလုပ်လုပ်မည်
+    .catch(error => console.error(error)); // ကျရှုံးရင် အလုပ်လုပ်မည်
+            </code></pre>
+        </section>
+
+        <!-- Slide 50: Conclusion & Q&A -->
+        <section data-transition="zoom">
+            <div class="slide-container">
+                <i class="fas fa-check-circle icon-large"></i>
+                <h2>နိဂုံးချုပ်</h2>
+                <p>ယခုဆိုလျှင် သင်သည် JavaScript ES6 ၏ အရေးပါသော အချက်များကို အခြေခံအားဖြင့် နားလည်သွားပြီ ဖြစ်ပါသည်။</p>
+                <br>
+                <h3 class="highlight-text">ကျေးဇူးတင်ပါသည်!</h3>
+                <p>မေးခွန်းများ ရှိပါသလား?</p>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<!-- Reveal.js Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/plugin/highlight/highlight.js"></script>
+
+<script>
+    // Initialize Reveal.js
+    Reveal.initialize({
+        width: 1200,          // ပုံမှန်ထက် နည်းနည်းပိုကြီးသော Size
+        height: 800,
+        margin: 0.1,
+        controls: true,       // အောက်ခြေရှိ မြှားများပြမည်
+        progress: true,       // အောက်ခြေ Progress bar
+        center: true,         // စာများကို အလယ်တွင်ထားမည်
+        hash: true,           // URL တွင် slide number ပြမည်
+        transition: 'slide',  // Default အကူးအပြောင်း Effect
+        
+        // ကုဒ်များ အရောင်စုံပြရန် Highlight Plugin ကို သုံးခြင်း
+        plugins: [ RevealHighlight ]
+    });
+</script>
+
+</body>
+</html>
